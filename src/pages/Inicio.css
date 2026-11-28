@@ -1,0 +1,206 @@
+/* Estrutura principal da página */
+.inicio {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 90px 30px;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+/* Título principal */
+.inicio h1 {
+  font-size: 64px; /* Aumenta o destaque do título. */
+  font-weight: 700;
+  letter-spacing: -2.5px; /* Aproxima as letras. */
+  line-height: 1.15; /* Controla a altura da linha. */
+  color: var(--azul-petroleo);
+  margin-bottom: 8px;
+}
+
+/* Subtítulo */
+.inicio p {
+  font-size: 17px;
+  font-weight: 400;
+  color: #526761;
+  margin-bottom: 24px;
+}
+
+/* Estrutura do formulário */
+.inicio-pesquisa {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Estrutura da barra de pesquisa */
+.inicio-barra-pesquisa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 7px;
+  margin-bottom: 15px;
+  background-color: white;
+  border: 1px solid #D1DCD9;
+  border-radius: 16px;
+
+  /* Sombra suave abaixo da barra. */
+  box-shadow: 0 6px 20px rgba(0, 81, 107, 0.08);
+
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Destaca a barra quando o usuário estiver digitando */
+.inicio-barra-pesquisa:focus-within {
+  border-color: var(--azul-formosa);
+  box-shadow: 0 6px 20px rgba(0, 81, 107, 0.15);
+}
+
+/* Campo de pesquisa */
+.inicio-barra-pesquisa input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  color: var(--verde-profundo);
+  background-color: transparent;
+  border: none;
+  outline: none;
+}
+
+/* Texto de orientação dentro do campo */
+.inicio-barra-pesquisa input::placeholder {
+  color: #84918D;
+}
+
+/* Botão de pesquisa */
+.inicio-barra-pesquisa button {
+  padding: 14px 28px;
+  background-color: var(--azul-petroleo);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+
+  transition: background-color 0.3s ease,
+              transform 0.3s ease;
+}
+
+/* Efeito ao passar o mouse sobre o botão */
+.inicio-barra-pesquisa button:hover {
+  background-color: var(--verde-folha);
+  transform: translateY(-1px);
+}
+
+/* Área dos filtros */
+.inicio-filtros {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 5px;
+}
+
+/* Texto que identifica a área de filtros */
+.inicio-filtros::before {
+  content: "Filtros:";
+  font-size: 13px;
+  font-weight: 500;
+  color: #526761;
+  margin-right: 4px;
+}
+
+/* Estrutura individual dos filtros */
+.inicio-filtro {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Oculta visualmente os títulos individuais,
+   mantendo a acessibilidade dos campos. */
+.inicio-filtro label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Estilização dos filtros arredondados */
+.inicio-filtro select {
+  width: auto;
+  max-width: 100%;
+  padding: 8px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--verde-profundo);
+  background-color: #E8EEEA;
+  border: 1px solid #D6E0DA;
+
+  /* Cria o formato arredondado de cápsula. */
+  border-radius: 50px;
+
+  cursor: pointer;
+
+  transition: background-color 0.3s ease,
+              border-color 0.3s ease;
+}
+
+/* Efeito ao passar o mouse sobre os filtros */
+.inicio-filtro select:hover {
+  background-color: #DCE8DF;
+  border-color: var(--verde-folha);
+}
+
+/* Destaque ao selecionar um filtro */
+.inicio-filtro select:focus-visible,
+.inicio-barra-pesquisa button:focus-visible {
+  outline: 2px solid var(--azul-formosa);
+  outline-offset: 3px;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+
+  .inicio {
+    padding: 60px 20px;
+  }
+
+  .inicio h1 {
+    font-size: 38px;
+    letter-spacing: -1.5px;
+  }
+
+  .inicio p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .inicio-barra-pesquisa {
+    gap: 5px;
+  }
+
+  .inicio-barra-pesquisa input {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .inicio-barra-pesquisa button {
+    font-size: 12px;
+    padding: 12px 15px;
+  }
+
+  .inicio-filtros {
+    gap: 8px;
+  }
+}

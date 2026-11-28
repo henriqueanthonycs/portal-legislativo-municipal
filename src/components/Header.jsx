@@ -1,13 +1,21 @@
 import { NavLink } from 'react-router-dom'
 import logo from '../assets/logo-portal.png'
+import loginGov from '../assets/login-gov.png'
 import './Header.css'
 
 function Header() {
   return (
     <header className="header">
 
+      {/* Botão de login do portal */}
       <div className="header-login">
-        <NavLink to="/login">Entrar</NavLink>
+        <NavLink to="/login">
+          <img
+            src={loginGov}
+            alt="Entrar com gov.br (simulação)"
+            className="login-gov"
+          />
+        </NavLink>
       </div>
 
       <nav className="header-menu">

@@ -1,0 +1,11 @@
+/* Definindo a estrutura geral da aplicação */
+#root {
+  min-height: 100vh; /* Ocupa, no mínimo, toda a altura da tela. */
+  display: flex; /* Utiliza o Flexbox. */
+  flex-direction: column; /* Organiza os componentes verticalmente. */
+}
+
+/* Definindo a área principal do portal */
+main {
+  flex: 1; /* Ocupa todo o espaço disponível entre o Header e o Footer. */
+}

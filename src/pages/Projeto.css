@@ -1,0 +1,568 @@
+/* Estrutura principal da página */
+.projetos-pagina {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 30px 60px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Caminho de navegação */
+.projetos-navegacao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #526761;
+  margin-bottom: 25px;
+}
+
+.projetos-navegacao a:hover {
+  color: var(--azul-formosa);
+}
+
+/* Título principal */
+.projetos-titulo h1 {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--azul-petroleo);
+  margin-bottom: 6px;
+}
+
+/* Descrição da página */
+.projetos-titulo p {
+  font-size: 15px;
+  color: #526761;
+  margin-bottom: 18px;
+}
+
+/* Aviso de demonstração */
+.projetos-aviso {
+  font-size: 11px;
+  color: #526761;
+  margin-bottom: 20px;
+}
+
+/* Barra de pesquisa */
+.projetos-pesquisa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 18px;
+  background-color: white;
+  border: 1px solid #D1DCD9;
+  border-radius: 14px;
+  color: var(--azul-petroleo);
+  box-shadow: 0 4px 15px rgba(0, 81, 107, 0.06);
+  transition: border-color 0.3s ease;
+}
+
+.projetos-pesquisa:focus-within {
+  border-color: var(--azul-formosa);
+}
+
+.projetos-pesquisa svg {
+  flex-shrink: 0;
+}
+
+/* Campo de pesquisa */
+.projetos-pesquisa input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  color: var(--verde-profundo);
+  border: none;
+  outline: none;
+  background-color: transparent;
+}
+
+.projetos-pesquisa input::placeholder {
+  color: #84918D;
+}
+
+/* Organização dos filtros */
+.projetos-filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+.projetos-filtros > span {
+  font-size: 13px;
+  color: #526761;
+}
+
+/* Filtros arredondados */
+.projetos-filtros select {
+  max-width: 100%;
+  padding: 8px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--verde-profundo);
+  background-color: #E8EEEA;
+  border: 1px solid #D6E0DA;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.projetos-filtros select:hover {
+  background-color: #DCE8DF;
+}
+
+/* Botão de limpar filtros */
+.projetos-limpar {
+  background: none;
+  border: none;
+  color: var(--azul-petroleo);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.projetos-limpar:hover {
+  text-decoration: underline;
+}
+
+/* Contagem e ordenação */
+.projetos-resultados {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 0;
+  border-top: 1px solid #D1DCD9;
+  margin-bottom: 8px;
+}
+
+.projetos-resultados p {
+  font-size: 13px;
+  color: #526761;
+}
+
+.projetos-resultados strong {
+  color: var(--azul-petroleo);
+}
+
+.projetos-resultados select {
+  background-color: transparent;
+  border: none;
+  padding: 5px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--azul-petroleo);
+  cursor: pointer;
+}
+
+/* Listagem dos projetos */
+.projetos-listagem {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Estrutura de cada projeto */
+.projeto-card {
+  background-color: white;
+  border: 1px solid #D1DCD9;
+  border-left: 4px solid var(--azul-petroleo);
+  border-radius: 12px;
+  padding: 22px 25px;
+  box-shadow: 0 3px 12px rgba(0, 81, 107, 0.04);
+  transition: box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.projeto-card:hover {
+  border-left-color: var(--verde-lima);
+  box-shadow: 0 6px 18px rgba(0, 81, 107, 0.10);
+}
+
+/* Cabeçalho do card */
+.projeto-card-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* Número do projeto */
+.projeto-numero {
+  color: var(--azul-petroleo);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Identificação da situação */
+.projeto-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 50px;
+}
+
+/* Projeto em tramitação */
+.projeto-status.tramitacao {
+  color: #8B6519;
+  background-color: #FAEECF;
+}
+
+/* Projeto aprovado */
+.projeto-status.aprovado {
+  color: #27613C;
+  background-color: #E3F2E7;
+}
+
+/* Projeto rejeitado */
+.projeto-status.rejeitado {
+  color: #A33B39;
+  background-color: #FBE8E7;
+}
+
+/* Projeto arquivado */
+.projeto-status.arquivado {
+  color: #526761;
+  background-color: #E5EAEF;
+}
+
+/* Título do projeto */
+.projeto-card h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--verde-profundo);
+  margin-bottom: 8px;
+}
+
+/* Ementa do projeto */
+.projeto-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #526761;
+  margin-bottom: 15px;
+}
+
+/* Informações complementares */
+.projeto-informacoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #526761;
+  margin-bottom: 15px;
+}
+
+/* Rodapé do card */
+.projeto-card-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #EDF0EE;
+}
+
+/* Contagem de avaliações */
+.projeto-avaliacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.projeto-favoravel {
+  color: var(--verde-folha);
+}
+
+.projeto-contrario {
+  color: var(--vermelho-terracota);
+}
+
+/* Botão de consulta */
+.projeto-consultar {
+  background: none;
+  border: none;
+  color: var(--azul-petroleo);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.projeto-consultar:hover {
+  color: var(--verde-folha);
+}
+
+/* Mensagem de pesquisa vazia */
+.projetos-vazio {
+  text-align: center;
+  padding: 50px 20px;
+  border: 1px dashed #D1DCD9;
+  border-radius: 12px;
+}
+
+.projetos-vazio h2 {
+  font-size: 22px;
+  color: var(--azul-petroleo);
+  margin-bottom: 10px;
+}
+
+.projetos-vazio p {
+  font-size: 14px;
+  color: #526761;
+  margin-bottom: 20px;
+}
+
+.projetos-vazio button {
+  padding: 10px 20px;
+  background-color: var(--azul-petroleo);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Janela de consulta */
+.projeto-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: calc(100% - 40px);
+  max-width: 700px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background-color: white;
+  color: var(--verde-profundo);
+  font-family: 'Montserrat', sans-serif;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Fundo escurecido da janela */
+.projeto-modal::backdrop {
+  background-color: rgba(0, 30, 40, 0.55);
+}
+
+.projeto-modal-conteudo {
+  position: relative;
+  padding: 35px;
+}
+
+/* Botão de fechar */
+.projeto-modal-fechar {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--azul-petroleo);
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Título da janela */
+.projeto-modal h2 {
+  font-size: 25px;
+  color: var(--azul-petroleo);
+  margin: 12px 0 20px;
+}
+
+.projeto-modal h3 {
+  font-size: 17px;
+  color: var(--azul-petroleo);
+  margin: 20px 0 10px;
+}
+
+.projeto-modal p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+/* Link do documento */
+.projeto-documento {
+  display: inline-block;
+  padding: 12px 18px;
+  background-color: var(--azul-petroleo);
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* Aviso de documento indisponível */
+.projeto-modal .projeto-documento-aviso {
+  font-size: 12px;
+  color: #526761;
+  background-color: #E8EEEA;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+/* Área de participação popular */
+.projeto-participacao {
+  border-top: 1px solid #D1DCD9;
+  margin-top: 25px;
+  padding-top: 5px;
+}
+
+/* Organização dos indicadores */
+.projeto-contagem {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.projeto-contagem > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 15px;
+  background-color: #F4F7F5;
+  border-radius: 10px;
+}
+
+.projeto-contagem strong {
+  font-size: 28px;
+}
+
+.projeto-contagem span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.projeto-contagem > div:first-child {
+  color: var(--verde-folha);
+}
+
+.projeto-contagem > div:last-child {
+  color: var(--vermelho-terracota);
+}
+
+/* Organização dos botões de avaliação */
+.projeto-botoes-avaliacao {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 15px 0;
+}
+
+/* Aparência geral dos botões */
+.projeto-botoes-avaliacao button {
+  padding: 12px 15px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease,
+              color 0.3s ease;
+}
+
+/* Botão favorável */
+.botao-favoravel {
+  color: var(--verde-folha);
+  background-color: white;
+  border-color: var(--verde-folha);
+}
+
+.botao-favoravel:hover,
+.botao-favoravel.selecionado {
+  color: white;
+  background-color: var(--verde-folha);
+}
+
+/* Botão contrário */
+.botao-contrario {
+  color: var(--vermelho-terracota);
+  background-color: white;
+  border-color: var(--vermelho-terracota);
+}
+
+.botao-contrario:hover,
+.botao-contrario.selecionado {
+  color: white;
+  background-color: var(--vermelho-terracota);
+}
+
+/* Aviso sobre a participação */
+.projeto-modal .projeto-participacao-aviso {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #526761;
+}
+
+/* Navegação pelo teclado */
+.projetos-pagina button:focus-visible,
+.projetos-pagina select:focus-visible,
+.projetos-pagina a:focus-visible {
+  outline: 2px solid var(--azul-formosa);
+  outline-offset: 3px;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+
+  .projetos-pagina {
+    padding: 25px 20px 40px;
+  }
+
+  .projetos-titulo h1 {
+    font-size: 32px;
+  }
+
+  .projetos-titulo p {
+    font-size: 13px;
+  }
+
+  .projetos-pesquisa input {
+    font-size: 12px;
+  }
+
+  .projeto-card {
+    padding: 18px;
+  }
+
+  .projeto-card h2 {
+    font-size: 16px;
+  }
+
+  .projeto-card-rodape {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .projeto-modal-conteudo {
+    padding: 25px;
+  }
+
+  .projeto-modal h2 {
+    font-size: 20px;
+  }
+
+  .projeto-botoes-avaliacao {
+    grid-template-columns: 1fr;
+  }
+}

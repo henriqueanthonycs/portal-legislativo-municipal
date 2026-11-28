@@ -1,0 +1,608 @@
+/* Estrutura principal da página */
+.agenda-pagina {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px 30px 40px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Caminho de navegação */
+.agenda-navegacao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #526761;
+  margin-bottom: 15px;
+}
+
+.agenda-navegacao a:hover {
+  color: var(--azul-formosa);
+}
+
+/* Título principal */
+.agenda-titulo h1 {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--azul-petroleo);
+  margin-bottom: 5px;
+}
+
+/* Descrição da página */
+.agenda-titulo p {
+  font-size: 14px;
+  color: #526761;
+  margin-bottom: 10px;
+}
+
+/* Aviso de demonstração */
+.agenda-aviso {
+  font-size: 11px;
+  color: #526761;
+  margin-bottom: 25px;
+}
+
+/* Divisão da página em duas colunas */
+.agenda-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: start;
+  gap: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #D1DCD9;
+}
+
+/* Coluna do calendário */
+.agenda-coluna-calendario {
+  min-width: 0;
+}
+
+/* Estrutura do calendário */
+.agenda-calendario {
+  background-color: white;
+  border: 1px solid #D1DCD9;
+  border-top: 3px solid var(--azul-petroleo);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(0, 81, 107, 0.05);
+}
+
+/* Cabeçalho do calendário */
+.calendario-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Nome do mês e ano */
+.calendario-cabecalho h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--azul-petroleo);
+  text-align: center;
+}
+
+/* Setas de navegação */
+.calendario-seta {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  background-color: #E8EEEA;
+  color: var(--azul-petroleo);
+  border: none;
+  border-radius: 50%;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease,
+              color 0.3s ease;
+}
+
+/* Efeito das setas */
+.calendario-seta:hover {
+  background-color: var(--azul-petroleo);
+  color: white;
+}
+
+/* Organização dos dias da semana */
+.calendario-grade {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+/* Nome dos dias da semana */
+.calendario-semana {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: #526761;
+  padding-bottom: 10px;
+}
+
+/* Espaços vazios do calendário */
+.calendario-vazio {
+  min-height: 35px;
+}
+
+/* Botões dos dias */
+.calendario-dia {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  background-color: transparent;
+  color: var(--verde-profundo);
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+.calendario-dia:hover {
+  background-color: #E5EAEF;
+}
+
+/* Dias que possuem sessões */
+.calendario-dia.possui-sessao {
+  background-color: #E3F2E7;
+  color: var(--verde-folha);
+  font-weight: 700;
+}
+
+/* Identificação do dia atual */
+.calendario-dia.dia-atual {
+  border-color: var(--azul-formosa);
+}
+
+/* Dia selecionado pelo usuário */
+.calendario-dia.selecionado {
+  background-color: var(--azul-petroleo);
+  color: white;
+}
+
+/* Pequeno indicador de sessão */
+.calendario-indicador {
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  background-color: var(--verde-folha);
+  border-radius: 50%;
+}
+
+/* Indicador do dia selecionado */
+.calendario-dia.selecionado .calendario-indicador {
+  background-color: white;
+}
+
+/* Legenda do calendário */
+.calendario-legenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #526761;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+/* Ponto verde da legenda */
+.calendario-legenda-ponto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--verde-folha);
+}
+
+/* Botão para mostrar todas as sessões */
+.calendario-mostrar-todas {
+  width: 100%;
+  padding: 10px 8px;
+  background-color: #E8EEEA;
+  color: var(--azul-petroleo);
+  border: 1px solid #D6E0DA;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.calendario-mostrar-todas:hover {
+  background-color: #DCE8DF;
+}
+
+/* Botão para retornar ao mês atual */
+.agenda-hoje {
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px;
+  background: none;
+  border: none;
+  color: var(--azul-petroleo);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agenda-hoje:hover {
+  text-decoration: underline;
+}
+
+/* Coluna da programação */
+.agenda-programacao {
+  min-width: 0;
+}
+
+/* Cabeçalho da programação */
+.agenda-programacao-cabecalho {
+  border-left: 4px solid var(--verde-lima);
+  padding-left: 12px;
+  margin-bottom: 18px;
+}
+
+/* Título da programação */
+.agenda-programacao-cabecalho h2 {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--azul-petroleo);
+  margin-bottom: 5px;
+}
+
+/* Contagem automática */
+.agenda-programacao-cabecalho p {
+  font-size: 12px;
+  color: #526761;
+}
+
+.agenda-programacao-cabecalho strong {
+  color: var(--azul-petroleo);
+}
+
+/* Pesquisa recebida da página inicial */
+.agenda-pesquisa-recebida {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  background-color: #E8EEEA;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.agenda-pesquisa-recebida a {
+  color: var(--azul-petroleo);
+  font-weight: 600;
+}
+
+/* Organização da listagem */
+.agenda-listagem {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Estrutura dos cards de sessão */
+.sessao-card {
+  background-color: white;
+  border: 1px solid #D1DCD9;
+  border-left: 4px solid var(--azul-petroleo);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 12px rgba(0, 81, 107, 0.04);
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Efeito sobre o card */
+.sessao-card:hover {
+  border-left-color: var(--verde-lima);
+  box-shadow: 0 6px 18px rgba(0, 81, 107, 0.08);
+}
+
+/* Cabeçalho da sessão */
+.sessao-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Bloco visual da data */
+.sessao-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 65px;
+  min-height: 80px;
+  flex-shrink: 0;
+
+  background-color: var(--azul-petroleo);
+  color: white;
+
+  border-radius: 10px;
+  padding: 10px;
+}
+
+/* Número do dia */
+.sessao-data strong {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Mês da sessão */
+.sessao-data span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Ano da sessão */
+.sessao-data small {
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+/* Informações principais */
+.sessao-informacoes {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Título da sessão */
+.sessao-informacoes h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--verde-profundo);
+  margin: 7px 0;
+}
+
+/* Horário e local */
+.sessao-informacoes p {
+  font-size: 11px;
+  color: #526761;
+  line-height: 1.6;
+}
+
+/* Identificação da situação */
+.sessao-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Sessão agendada */
+.sessao-status.agendada {
+  background-color: #E3F2E7;
+  color: #27613C;
+}
+
+/* Sessão em andamento */
+.sessao-status.andamento {
+  background-color: #FAEECF;
+  color: #8B6519;
+}
+
+/* Sessão realizada */
+.sessao-status.realizada {
+  background-color: #E5EAEF;
+  color: var(--azul-petroleo);
+}
+
+/* Sessão cancelada */
+.sessao-status.cancelada {
+  background-color: #FBE8E7;
+  color: #A33B39;
+}
+
+/* Área das pautas */
+.sessao-pautas {
+  border-top: 1px solid #EDF0EE;
+  margin-top: 15px;
+  padding-top: 15px;
+}
+
+/* Título das pautas */
+.sessao-pautas h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--azul-petroleo);
+  margin-bottom: 12px;
+}
+
+/* Listagem das pautas */
+.sessao-pautas ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+/* Estrutura de cada pauta */
+.sessao-pautas li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  background-color: #F4F7F5;
+  border-left: 3px solid var(--verde-lima);
+  border-radius: 5px;
+}
+
+/* Número do projeto */
+.sessao-pautas li strong {
+  font-size: 11px;
+  color: var(--azul-petroleo);
+}
+
+/* Descrição da pauta */
+.sessao-pautas li span,
+.sessao-pautas p {
+  font-size: 12px;
+  color: #526761;
+  line-height: 1.6;
+}
+
+/* Área de transmissão */
+.sessao-transmissao {
+  margin-top: 15px;
+}
+
+/* Botão do YouTube */
+.sessao-youtube {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 11px;
+
+  background-color: #FBE8E7;
+  color: #A33B39;
+
+  border: 1px solid #F2CDCB;
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: background-color 0.3s ease,
+              color 0.3s ease;
+}
+
+/* Efeito sobre o botão do YouTube */
+.sessao-youtube:hover {
+  background-color: var(--vermelho-terracota);
+  color: white;
+}
+
+/* Mensagem quando não houver transmissão */
+.sessao-sem-transmissao {
+  background-color: #F4F7F5;
+  color: #526761;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Mensagem de calendário vazio */
+.agenda-vazio {
+  background-color: white;
+  border: 1px dashed #D1DCD9;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  color: #84918D;
+}
+
+/* Título da mensagem */
+.agenda-vazio h3 {
+  font-size: 17px;
+  color: var(--azul-petroleo);
+  margin: 15px 0 8px;
+}
+
+/* Descrição da mensagem */
+.agenda-vazio p {
+  font-size: 12px;
+  color: #526761;
+  line-height: 1.6;
+}
+
+/* Botão para retornar à programação mensal */
+.agenda-vazio button {
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: var(--azul-petroleo);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Navegação pelo teclado */
+.agenda-pagina button:focus-visible,
+.agenda-pagina a:focus-visible {
+  outline: 2px solid var(--azul-formosa);
+  outline-offset: 3px;
+}
+
+/* Responsividade para tablets */
+@media (max-width: 900px) {
+
+  .agenda-layout {
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .agenda-calendario {
+    padding: 15px;
+  }
+
+}
+
+/* Responsividade para celulares */
+@media (max-width: 700px) {
+
+  .agenda-pagina {
+    padding: 20px 15px 30px;
+  }
+
+  .agenda-titulo h1 {
+    font-size: 28px;
+  }
+
+  .agenda-titulo p {
+    font-size: 12px;
+  }
+
+  /* Posiciona o calendário acima das sessões. */
+  .agenda-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .agenda-coluna-calendario {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .agenda-programacao-cabecalho h2 {
+    font-size: 19px;
+  }
+
+  .sessao-card {
+    padding: 15px;
+  }
+
+  .sessao-informacoes h3 {
+    font-size: 15px;
+  }
+
+}

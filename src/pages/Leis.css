@@ -1,0 +1,442 @@
+/* Estrutura principal da página */
+.leis-pagina {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 30px 60px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Caminho de navegação */
+.leis-navegacao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #526761;
+  margin-bottom: 25px;
+}
+
+.leis-navegacao a:hover {
+  color: var(--azul-formosa);
+}
+
+/* Título da página */
+.leis-titulo h1 {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--azul-petroleo);
+  margin-bottom: 6px;
+}
+
+/* Descrição da página */
+.leis-titulo p {
+  font-size: 15px;
+  color: #526761;
+  margin-bottom: 18px;
+}
+
+/* Aviso de demonstração acadêmica */
+.leis-aviso {
+  font-size: 11px;
+  color: #526761;
+  margin-bottom: 20px;
+}
+
+/* Barra de pesquisa */
+.leis-pesquisa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 18px;
+  background-color: white;
+  border: 1px solid #D1DCD9;
+  border-radius: 14px;
+  color: var(--azul-petroleo);
+  box-shadow: 0 4px 15px rgba(0, 81, 107, 0.06);
+  transition: border-color 0.3s ease;
+}
+
+/* Destaca a barra durante a digitação */
+.leis-pesquisa:focus-within {
+  border-color: var(--azul-formosa);
+}
+
+.leis-pesquisa svg {
+  flex-shrink: 0;
+}
+
+/* Campo de pesquisa */
+.leis-pesquisa input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  color: var(--verde-profundo);
+  border: none;
+  outline: none;
+  background-color: transparent;
+}
+
+.leis-pesquisa input::placeholder {
+  color: #84918D;
+}
+
+/* Área dos filtros */
+.leis-filtros {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+
+.leis-filtros > span {
+  font-size: 13px;
+  color: #526761;
+}
+
+/* Filtros arredondados */
+.leis-filtros select {
+  max-width: 100%;
+  padding: 8px 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--verde-profundo);
+  background-color: #E8EEEA;
+  border: 1px solid #D6E0DA;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.leis-filtros select:hover {
+  background-color: #DCE8DF;
+}
+
+/* Botão de limpar filtros */
+.leis-limpar {
+  background: none;
+  border: none;
+  color: var(--azul-petroleo);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.leis-limpar:hover {
+  text-decoration: underline;
+}
+
+/* Área de contagem e ordenação */
+.leis-resultados {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 0;
+  border-top: 1px solid #D1DCD9;
+  margin-bottom: 8px;
+}
+
+.leis-resultados p {
+  font-size: 13px;
+  color: #526761;
+}
+
+.leis-resultados strong {
+  color: var(--azul-petroleo);
+}
+
+.leis-resultados select {
+  background-color: transparent;
+  border: none;
+  padding: 5px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--azul-petroleo);
+  cursor: pointer;
+}
+
+/* Organização da listagem */
+.leis-listagem {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Estrutura individual de cada lei */
+.lei-card {
+  background-color: white;
+  border: 1px solid #D1DCD9;
+  border-left: 4px solid var(--azul-petroleo);
+  border-radius: 12px;
+  padding: 22px 25px;
+  box-shadow: 0 3px 12px rgba(0, 81, 107, 0.04);
+  transition: box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+/* Efeito ao passar o mouse sobre a lei */
+.lei-card:hover {
+  border-left-color: var(--verde-lima);
+  box-shadow: 0 6px 18px rgba(0, 81, 107, 0.10);
+}
+
+/* Cabeçalho do card */
+.lei-card-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* Número da lei */
+.lei-numero {
+  color: var(--azul-petroleo);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Identificação da situação */
+.lei-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 50px;
+}
+
+/* Lei vigente */
+.lei-status.vigente {
+  color: #27613C;
+  background-color: #E3F2E7;
+}
+
+/* Lei revogada */
+.lei-status.revogada {
+  color: #A33B39;
+  background-color: #FBE8E7;
+}
+
+/* Título da lei */
+.lei-card h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--verde-profundo);
+  margin-bottom: 8px;
+}
+
+/* Ementa da lei */
+.lei-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #526761;
+  margin-bottom: 18px;
+}
+
+/* Rodapé do card */
+.lei-card-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #EDF0EE;
+}
+
+/* Data e assunto */
+.lei-informacoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #526761;
+}
+
+.lei-separador {
+  color: var(--verde-folha);
+}
+
+/* Botão de consulta */
+.lei-consultar {
+  background: none;
+  border: none;
+  color: var(--azul-petroleo);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.lei-consultar:hover {
+  color: var(--verde-folha);
+}
+
+/* Mensagem quando não houver resultados */
+.leis-vazio {
+  text-align: center;
+  padding: 50px 20px;
+  border: 1px dashed #D1DCD9;
+  border-radius: 12px;
+}
+
+.leis-vazio h2 {
+  font-size: 22px;
+  color: var(--azul-petroleo);
+  margin-bottom: 10px;
+}
+
+.leis-vazio p {
+  font-size: 14px;
+  color: #526761;
+  margin-bottom: 20px;
+}
+
+.leis-vazio button {
+  padding: 10px 20px;
+  background-color: var(--azul-petroleo);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Fundo escurecido da janela de consulta */
+.lei-modal-fundo {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 30, 40, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Janela de consulta */
+.lei-modal {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background-color: white;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Botão de fechar */
+.lei-modal-fechar {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--azul-petroleo);
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* Título da janela */
+.lei-modal h2 {
+  font-size: 25px;
+  color: var(--azul-petroleo);
+  margin: 12px 0 20px;
+}
+
+/* Informações da lei */
+.lei-modal p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--verde-profundo);
+  margin-bottom: 10px;
+}
+
+.lei-modal h3 {
+  font-size: 17px;
+  color: var(--azul-petroleo);
+  margin: 20px 0 10px;
+}
+
+/* Link do documento integral */
+.lei-documento {
+  display: inline-block;
+  background-color: var(--azul-petroleo);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+/* Aviso de documento indisponível */
+.lei-modal .lei-documento-aviso {
+  font-size: 12px;
+  color: #526761;
+  background-color: #E8EEEA;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+/* Destaque para navegação pelo teclado */
+.leis-pagina button:focus-visible,
+.leis-pagina select:focus-visible,
+.leis-pagina a:focus-visible {
+  outline: 2px solid var(--azul-formosa);
+  outline-offset: 3px;
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+
+  .leis-pagina {
+    padding: 25px 20px 40px;
+  }
+
+  .leis-titulo h1 {
+    font-size: 32px;
+  }
+
+  .leis-titulo p {
+    font-size: 13px;
+  }
+
+  .leis-pesquisa input {
+    font-size: 12px;
+  }
+
+  .lei-card {
+    padding: 18px;
+  }
+
+  .lei-card h2 {
+    font-size: 16px;
+  }
+
+  .lei-card-rodape {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lei-modal {
+    padding: 25px;
+  }
+
+  .lei-modal h2 {
+    font-size: 20px;
+  }
+}

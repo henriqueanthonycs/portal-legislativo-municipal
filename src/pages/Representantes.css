@@ -1,0 +1,393 @@
+/* Estrutura principal da página */
+.representantes-pagina {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px 30px 30px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Caminho de navegação */
+.representantes-navegacao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #526761;
+  margin-bottom: 15px;
+}
+
+/* Efeito sobre o link de navegação */
+.representantes-navegacao a:hover {
+  color: var(--azul-formosa);
+}
+
+/* Título principal */
+.representantes-titulo h1 {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: var(--azul-petroleo);
+  margin-bottom: 5px;
+}
+
+/* Descrição da página */
+.representantes-titulo p {
+  font-size: 14px;
+  color: #526761;
+  margin-bottom: 10px;
+}
+
+/* Aviso de demonstração acadêmica */
+.representantes-aviso {
+  font-size: 11px;
+  color: #526761;
+  margin-bottom: 20px;
+}
+
+/* Organização das seções */
+.representantes-secao {
+  margin-bottom: 20px;
+}
+
+/* Títulos dos poderes */
+.representantes-secao-titulo {
+  border-left: 4px solid var(--verde-lima);
+  padding-left: 12px;
+  margin-bottom: 15px;
+}
+
+/* Nome de cada poder */
+.representantes-secao-titulo h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--azul-petroleo);
+  margin-bottom: 3px;
+}
+
+/* Descrição de cada poder */
+.representantes-secao-titulo p {
+  font-size: 12px;
+  color: #526761;
+}
+
+/* Organização do prefeito e vice-prefeito */
+.representantes-executivo {
+  display: grid; /* Organiza os cards em colunas. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 460px; /* Limita a largura dos dois cards. */
+  margin: 0 auto; /* Centraliza os representantes. */
+}
+
+/* Linha de separação entre os poderes */
+.representantes-divisor {
+  border: none;
+  border-top: 1px solid #D1DCD9;
+  margin: 25px 0;
+}
+
+/* Cabeçalho do Poder Legislativo */
+.representantes-legislativo-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Contagem automática dos vereadores */
+.representantes-contagem {
+  font-size: 12px;
+  color: #526761;
+  margin-bottom: 15px;
+}
+
+/* Destaque para a quantidade */
+.representantes-contagem strong {
+  color: var(--azul-petroleo);
+  font-weight: 700;
+}
+
+/* Estrutura externa do carrossel */
+.representantes-carrossel {
+  display: flex; /* Organiza as setas e os cards. */
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+/* Listagem horizontal dos vereadores */
+.representantes-legislativo {
+  display: flex;
+  flex: 1; /* Ocupa todo o espaço disponível. */
+  min-width: 0;
+  gap: 15px;
+  overflow-x: auto; /* Permite a rolagem horizontal. */
+  scroll-behavior: smooth; /* Suaviza a movimentação. */
+  scroll-snap-type: x mandatory; /* Alinha os cards. */
+  scrollbar-width: none; /* Oculta a barra de rolagem. */
+  padding: 8px 0;
+}
+
+/* Oculta a barra de rolagem no Chrome */
+.representantes-legislativo::-webkit-scrollbar {
+  display: none;
+}
+
+/* Define quatro vereadores visíveis por vez */
+.representantes-legislativo .representante-card {
+  flex: 0 0 calc((100% - 45px) / 4);
+  scroll-snap-align: start;
+}
+
+/* Botões laterais do carrossel */
+.carrossel-seta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  background-color: var(--azul-petroleo);
+  color: white;
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  box-shadow: 0 3px 8px rgba(0, 81, 107, 0.15);
+
+  transition: background-color 0.3s ease,
+              transform 0.3s ease;
+}
+
+/* Efeito ao passar o mouse sobre as setas */
+.carrossel-seta:hover {
+  background-color: var(--verde-folha);
+  transform: scale(1.08);
+}
+
+/* Efeito ao pressionar as setas */
+.carrossel-seta:active {
+  transform: scale(0.95);
+}
+
+/* Orientação abaixo do carrossel */
+.carrossel-orientacao {
+  text-align: center;
+  font-size: 11px;
+  color: #526761;
+  margin-top: 10px;
+}
+
+/* Estrutura individual dos cards */
+.representante-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background-color: white;
+
+  border: 1px solid #D1DCD9;
+  border-top: 3px solid var(--azul-petroleo);
+  border-radius: 12px;
+
+  padding: 16px 12px;
+  min-width: 0;
+
+  text-align: center;
+
+  box-shadow: 0 3px 10px rgba(0, 81, 107, 0.05);
+
+  transition: transform 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Efeito ao passar o mouse sobre os cards */
+.representante-card:hover {
+  transform: translateY(-3px);
+  border-top-color: var(--verde-lima);
+  box-shadow: 0 5px 15px rgba(0, 81, 107, 0.10);
+}
+
+/* Espaço reservado para as fotografias */
+.representante-foto {
+  width: 85px;
+  height: 85px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--cinza-azulado);
+  color: #84918D;
+
+  border: 2px solid #D6E0DA;
+  border-radius: 50%;
+
+  overflow: hidden; /* Mantém a imagem dentro do círculo. */
+  margin-bottom: 10px;
+}
+
+/* Fotografia dos representantes */
+.representante-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Preenche sem deformar a imagem. */
+  object-position: center;
+}
+
+/* Fotografia do prefeito e vice-prefeito */
+.representantes-executivo .representante-foto {
+  width: 105px;
+  height: 105px;
+}
+
+/* Cargo do representante */
+.representante-cargo {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--azul-petroleo);
+  background-color: #E8EEEA;
+  border-radius: 50px;
+  padding: 4px 10px;
+  margin-bottom: 8px;
+}
+
+/* Nome do representante */
+.representante-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--verde-profundo);
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Partido político */
+.representante-partido {
+  font-size: 12px;
+  color: #526761;
+  margin-bottom: 12px;
+}
+
+/* Período do mandato */
+.representante-mandato {
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid #EDF0EE;
+  font-size: 10px;
+  font-weight: 500;
+  color: #526761;
+  margin-top: auto; /* Mantém o mandato no final do card. */
+}
+
+/* Mensagem quando não houver representantes */
+.representantes-vazio {
+  text-align: center;
+  font-size: 14px;
+  color: #526761;
+  padding: 25px;
+  border: 1px dashed #D1DCD9;
+  border-radius: 12px;
+}
+
+/* Destaque para navegação pelo teclado */
+.carrossel-seta:focus-visible,
+.representantes-legislativo:focus-visible {
+  outline: 2px solid var(--azul-formosa);
+  outline-offset: 3px;
+}
+
+/* Responsividade para tablets */
+@media (max-width: 900px) {
+
+  /* Exibe três vereadores por vez. */
+  .representantes-legislativo .representante-card {
+    flex: 0 0 calc((100% - 30px) / 3);
+  }
+
+}
+
+/* Responsividade para celulares */
+@media (max-width: 600px) {
+
+  .representantes-pagina {
+    padding: 20px 15px;
+  }
+
+  .representantes-titulo h1 {
+    font-size: 28px;
+  }
+
+  .representantes-titulo p {
+    font-size: 12px;
+  }
+
+  .representantes-secao-titulo h2 {
+    font-size: 19px;
+  }
+
+  .representantes-executivo {
+    gap: 10px;
+  }
+
+  .representantes-executivo .representante-foto {
+    width: 85px;
+    height: 85px;
+  }
+
+  /* Exibe dois vereadores por vez. */
+  .representantes-legislativo .representante-card {
+    flex: 0 0 calc((100% - 15px) / 2);
+  }
+
+  .carrossel-seta {
+    width: 28px;
+    height: 28px;
+  }
+
+  .representantes-carrossel {
+    gap: 8px;
+  }
+
+  .representantes-contagem {
+    font-size: 11px;
+  }
+
+  .representante-card {
+    padding: 12px 8px;
+  }
+
+  .representante-card h3 {
+    font-size: 12px;
+  }
+
+}
+
+/* Responsividade para celulares menores */
+@media (max-width: 400px) {
+
+  /* Exibe um vereador por vez. */
+  .representantes-legislativo .representante-card {
+    flex: 0 0 100%;
+  }
+
+}
+
+/* Respeita a preferência por movimentos reduzidos */
+@media (prefers-reduced-motion: reduce) {
+
+  .representantes-legislativo {
+    scroll-behavior: auto;
+  }
+
+  .representante-card,
+  .carrossel-seta {
+    transition: none;
+  }
+
+}

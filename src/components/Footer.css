@@ -1,0 +1,31 @@
+/* Definindo a aparência do rodapé */
+.footer {
+  width: 100%;
+  background-color: var(--azul-petroleo);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  border-top: 3px solid var(--verde-lima);
+
+  display: flex; /* Organiza os textos lado a lado. */
+  justify-content: center; /* Centraliza o conteúdo. */
+  text-align: center; /* Centraliza o texto. */
+  align-items: center; /* Centraliza verticalmente. */
+  padding: 15px 50px; /* Define o espaçamento interno. */
+}
+
+/* Estilizando os textos */
+.footer p {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Destacando a assinatura do desenvolvedor */
+.footer strong {
+  font-weight: 600;
+}
+
+/* Definindo o separador das informações */
+.footer-separador {
+  margin: 0 20px; /* Espaçamento entre as informações. */
+  color: var(--verde-lima); /* Cor do separador. */
+}
