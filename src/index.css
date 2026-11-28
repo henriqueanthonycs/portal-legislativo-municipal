@@ -1,0 +1,33 @@
+:root {
+  --verde-lima: #99CC33;
+  --azul-formosa: #3399CC;
+  --azul-petroleo: #00516B;
+  --verde-profundo: #27403C;
+  --cinza-azulado: #E5EAEF;
+  --off-white: #FAF7E8;
+  --amarelo-cerrado: #E4B83F;
+  --verde-folha: #38784E;
+  --vermelho-terracota: #B94A48;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--off-white);
+  color: var(--verde-profundo);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
