@@ -8,19 +8,6 @@
 }
 
 /* Caminho de navegação */
-.projetos-navegacao {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #526761;
-  margin-bottom: 25px;
-}
-
-.projetos-navegacao a:hover {
-  color: var(--azul-formosa);
-}
-
 /* Título principal */
 .projetos-titulo h1 {
   font-size: 44px;
@@ -482,27 +469,27 @@
 }
 
 /* Botão favorável */
-.botao-favoravel {
+.projeto-modal .botao-favoravel {
   color: var(--verde-folha);
   background-color: white;
   border-color: var(--verde-folha);
 }
 
-.botao-favoravel:hover,
-.botao-favoravel.selecionado {
+.projeto-modal .botao-favoravel:hover,
+.projeto-modal .botao-favoravel.selecionado {
   color: white;
   background-color: var(--verde-folha);
 }
 
 /* Botão contrário */
-.botao-contrario {
+.projeto-modal .botao-contrario {
   color: var(--vermelho-terracota);
   background-color: white;
   border-color: var(--vermelho-terracota);
 }
 
-.botao-contrario:hover,
-.botao-contrario.selecionado {
+.projeto-modal .botao-contrario:hover,
+.projeto-modal .botao-contrario.selecionado {
   color: white;
   background-color: var(--vermelho-terracota);
 }
@@ -566,3 +553,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Pesquisa centralizada e filtros manuais. */
+.projetos-titulo { text-align:center; margin: 18px 0 24px; }
+.projetos-titulo h1 { text-transform:uppercase; font-size:clamp(25px,4vw,44px); margin-bottom:3px; }
+.projetos-titulo p { margin-bottom:0; }
+.projetos-pesquisa { max-width:850px; margin:auto; padding:6px 8px 6px 16px; }
+.projetos-filtros { justify-content:center; }
+.projetos-filtros .filtro-confirmar, .projetos-pesquisa .pesquisa-confirmar { background:var(--azul-petroleo); color:white; border:0; border-radius:9px; padding:11px 16px; font:600 12px Montserrat,sans-serif; cursor:pointer; }
+.projetos-filtros .filtro-confirmar:hover, .projetos-pesquisa .pesquisa-confirmar:hover { background:var(--verde-folha); text-decoration:none; }
+@media(max-width:600px) { .projetos-pesquisa { gap:6px; } .projetos-pesquisa .pesquisa-confirmar { padding:10px; } .projetos-filtros select { max-width:100%; } }

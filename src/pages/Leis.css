@@ -8,19 +8,6 @@
 }
 
 /* Caminho de navegação */
-.leis-navegacao {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #526761;
-  margin-bottom: 25px;
-}
-
-.leis-navegacao a:hover {
-  color: var(--azul-formosa);
-}
-
 /* Título da página */
 .leis-titulo h1 {
   font-size: 44px;
@@ -440,3 +427,12 @@
     font-size: 20px;
   }
 }
+/* Pesquisa centralizada e filtros manuais. */
+.leis-titulo { text-align:center; margin: 18px 0 24px; }
+.leis-titulo h1 { text-transform:uppercase; font-size:clamp(25px,4vw,44px); margin-bottom:3px; }
+.leis-titulo p { margin-bottom:0; }
+.leis-pesquisa { max-width:850px; margin:auto; padding:6px 8px 6px 16px; }
+.leis-filtros { justify-content:center; }
+.leis-filtros .filtro-confirmar, .leis-pesquisa .pesquisa-confirmar { background:var(--azul-petroleo); color:white; border:0; border-radius:9px; padding:11px 16px; font:600 12px Montserrat,sans-serif; cursor:pointer; }
+.leis-filtros .filtro-confirmar:hover, .leis-pesquisa .pesquisa-confirmar:hover { background:var(--verde-folha); text-decoration:none; }
+@media(max-width:600px) { .leis-pesquisa { gap:6px; } .leis-pesquisa .pesquisa-confirmar { padding:10px; } .leis-filtros select { max-width:100%; } }

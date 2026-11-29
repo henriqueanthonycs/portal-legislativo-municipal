@@ -22,10 +22,8 @@ function SessaoCard({ sessao }) {
   return (
     <article className="sessao-card">
 
-      {/* Cabeçalho da sessão */}
       <div className="sessao-cabecalho">
 
-        {/* Indicador visual da data */}
         <div className="sessao-data">
 
           <strong>{dia}</strong>
@@ -38,7 +36,6 @@ function SessaoCard({ sessao }) {
 
         </div>
 
-        {/* Informações principais */}
         <div className="sessao-informacoes">
 
           <span className={
@@ -61,7 +58,6 @@ function SessaoCard({ sessao }) {
 
       </div>
 
-      {/* Pautas da sessão */}
       <div className="sessao-pautas">
 
         <h4>
@@ -94,7 +90,6 @@ function SessaoCard({ sessao }) {
 
       </div>
 
-      {/* Área de transmissão */}
       <div className="sessao-transmissao">
 
         {sessao.linkTransmissao &&

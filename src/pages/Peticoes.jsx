@@ -19,7 +19,7 @@ function normalizarTexto(texto) {
 function Peticoes() {
 
   // Recupera os parâmetros enviados pela página inicial.
-  const [parametros] = useSearchParams()
+  const [parametros, setParametros] = useSearchParams()
 
   // Recupera as petições armazenadas no navegador.
   const [peticoes] = useLocalStorage(
@@ -39,6 +39,18 @@ function Peticoes() {
   const [situacao, setSituacao] = useState('')
   const [assunto, setAssunto] = useState('')
   const [ordenacao, setOrdenacao] = useState('recentes')
+
+  // Aplica os filtros só depois de confirmar a pesquisa.
+  const [aplicados, setAplicados] = useState(() =>
+    parametros.has('busca') || parametros.has('ano') || parametros.has('pesquisar')
+      ? { busca: parametros.get('busca') || '', ano: parametros.get('ano') || '', situacao: '', assunto: '' }
+      : null
+  )
+
+  function filtrar(evento) {
+    evento.preventDefault()
+    setAplicados({ busca, ano, situacao, assunto })
+  }
 
   // Armazena a petição selecionada.
   const [peticaoSelecionada, setPeticaoSelecionada] =
@@ -73,6 +85,7 @@ function Peticoes() {
   const peticoesFiltradas = peticoes
 
     .filter(peticao => {
+      if (!aplicados) return false
 
       const texto = normalizarTexto(
         `${peticao.titulo}
@@ -82,16 +95,16 @@ function Peticoes() {
       )
 
       const correspondeBusca =
-        texto.includes(normalizarTexto(busca))
+        texto.includes(normalizarTexto(aplicados.busca))
 
       const correspondeSituacao =
-        !situacao || peticao.situacao === situacao
+        !aplicados.situacao || peticao.situacao === aplicados.situacao
 
       const correspondeAssunto =
-        !assunto || peticao.assunto === assunto
+        !aplicados.assunto || peticao.assunto === aplicados.assunto
 
       const correspondeAno =
-        !ano || peticao.dataCriacao.startsWith(ano)
+        !aplicados.ano || peticao.dataCriacao.startsWith(aplicados.ano)
 
       return correspondeBusca &&
              correspondeSituacao &&
@@ -119,6 +132,8 @@ function Peticoes() {
     setSituacao('')
     setAssunto('')
     setOrdenacao('recentes')
+    setAplicados(null)
+    setParametros({}, { replace: true })
   }
 
   // Abre a consulta completa de uma petição.
@@ -147,17 +162,7 @@ function Peticoes() {
   return (
     <section className="peticoes-pagina">
 
-      {/* Caminho de navegação */}
-      <div className="peticoes-navegacao">
-
-        <Link to="/">Início</Link>
-        <span>/</span>
-        <span>Petições Populares</span>
-
-      </div>
-
-      {/* Cabeçalho da página */}
-      <div className="peticoes-cabecalho">
+<div className="peticoes-cabecalho">
 
         <div className="peticoes-titulo">
 
@@ -180,13 +185,6 @@ function Peticoes() {
 
       </div>
 
-      {/* Aviso acadêmico */}
-      <p className="peticoes-aviso">
-        Ambiente acadêmico demonstrativo — dados fictícios.
-        As manifestações não possuem valor de votação oficial.
-      </p>
-
-      {/* Indicadores automáticos */}
       <div className="peticoes-indicadores">
 
         <div className="peticoes-indicador">
@@ -215,7 +213,7 @@ function Peticoes() {
 
       </div>
 
-      {/* Barra de pesquisa */}
+      <form onSubmit={filtrar}>
       <div className="peticoes-pesquisa">
 
         <svg
@@ -240,9 +238,9 @@ function Peticoes() {
           onChange={evento => setBusca(evento.target.value)}
         />
 
+        <button type="submit" className="pesquisa-confirmar">Pesquisar</button>
       </div>
 
-      {/* Filtros */}
       <div className="peticoes-filtros">
 
         <span>Filtros:</span>
@@ -289,6 +287,7 @@ function Peticoes() {
 
         </select>
 
+        <button type="submit" className="filtro-confirmar">Filtrar</button>
         <button
           type="button"
           onClick={limparFiltros}
@@ -298,7 +297,10 @@ function Peticoes() {
 
       </div>
 
-      {/* Quantidade de resultados e ordenação */}
+      </form>
+
+      {aplicados && (
+      <>
       <div className="peticoes-resultados">
 
         <p aria-live="polite">
@@ -323,7 +325,6 @@ function Peticoes() {
 
       </div>
 
-      {/* Listagem das petições */}
       <div className="peticoes-listagem">
 
         {peticoesFiltradas.length > 0 ? (
@@ -362,7 +363,9 @@ function Peticoes() {
 
       </div>
 
-      {/* Janela de consulta da petição */}
+      </>
+      )}
+
       <dialog
         ref={consultaRef}
         className="peticao-modal"
@@ -419,7 +422,6 @@ function Peticoes() {
               {peticaoSelecionada.situacao}
             </span>
 
-            {/* Descrição completa */}
             <div className="peticao-modal-descricao">
 
               <h3>Sobre a petição</h3>
@@ -428,7 +430,6 @@ function Peticoes() {
 
             </div>
 
-            {/* Participação popular */}
             <div className="peticao-participacao">
 
               <h3>Participação popular</h3>
@@ -494,7 +495,6 @@ function Peticoes() {
 
             </div>
 
-            {/* Comentários da petição */}
             <div className="peticao-comentarios">
 
               <h3>
@@ -553,7 +553,6 @@ function Peticoes() {
 
       </dialog>
 
-      {/* Janela de login necessário */}
       <dialog
         ref={loginRef}
         className="peticao-login-modal"
@@ -576,7 +575,6 @@ function Peticoes() {
             ×
           </button>
 
-          {/* Ícone de cadeado */}
           <div className="peticao-login-icone">
 
             <svg
@@ -605,7 +603,6 @@ function Peticoes() {
             é necessário entrar na sua conta.
           </p>
 
-          {/* Redireciona para a página de login */}
           <Link
             to="/login"
             className="peticao-login-entrar"

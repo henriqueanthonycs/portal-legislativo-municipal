@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 
 import ProjetoCard from '../components/ProjetoCard'
 import projetosIniciais from '../data/projetos.js'
@@ -19,7 +19,7 @@ function normalizarTexto(texto) {
 function Projeto() {
 
   // Recebe os parâmetros da página inicial.
-  const [parametros] = useSearchParams()
+  const [parametros, setParametros] = useSearchParams()
 
   // Recupera os projetos armazenados.
   const [projetos] = useLocalStorage(
@@ -46,6 +46,16 @@ function Projeto() {
   const [situacao, setSituacao] = useState('')
   const [ordenacao, setOrdenacao] = useState('recentes')
 
+  // Guarda os filtros somente quando a pesquisa é confirmada.
+  const [aplicados, setAplicados] = useState(() => parametros.has('busca') || parametros.has('ano') || parametros.has('pesquisar')
+    ? { busca: parametros.get('busca') || '', ano: parametros.get('ano') || '', assunto: '', situacao: '' }
+    : null)
+
+  function filtrar(evento) {
+    evento.preventDefault()
+    setAplicados({ busca, ano, assunto, situacao })
+  }
+
   // Projeto selecionado para consulta.
   const [projetoSelecionado, setProjetoSelecionado] =
     useState(null)
@@ -69,6 +79,7 @@ function Projeto() {
 
   // Realiza a filtragem dos projetos.
   const projetosFiltrados = projetos.filter(projeto => {
+    if (!aplicados) return false
 
     const textoProjeto = normalizarTexto(
       `${projeto.numero}/${projeto.ano}
@@ -79,17 +90,17 @@ function Projeto() {
     )
 
     const correspondeBusca = textoProjeto.includes(
-      normalizarTexto(busca)
+      normalizarTexto(aplicados.busca)
     )
 
     const correspondeAno =
-      ano === '' || String(projeto.ano) === ano
+      aplicados.ano === '' || String(projeto.ano) === aplicados.ano
 
     const correspondeAssunto =
-      assunto === '' || projeto.assunto === assunto
+      aplicados.assunto === '' || projeto.assunto === aplicados.assunto
 
     const correspondeSituacao =
-      situacao === '' || projeto.situacao === situacao
+      aplicados.situacao === '' || projeto.situacao === aplicados.situacao
 
     return (
       correspondeBusca &&
@@ -198,6 +209,8 @@ function Projeto() {
     setAssunto('')
     setSituacao('')
     setOrdenacao('recentes')
+    setAplicados(null)
+    setParametros({}, { replace: true })
   }
 
   // Abre a janela de consulta.
@@ -214,15 +227,7 @@ function Projeto() {
   return (
     <section className="projetos-pagina">
 
-      {/* Caminho de navegação */}
-      <div className="projetos-navegacao">
-        <Link to="/">Início</Link>
-        <span>/</span>
-        <span>Projetos de Lei</span>
-      </div>
-
-      {/* Título da página */}
-      <div className="projetos-titulo">
+<div className="projetos-titulo">
 
         <h1>Projetos de Lei</h1>
 
@@ -233,11 +238,7 @@ function Projeto() {
 
       </div>
 
-      <p className="projetos-aviso">
-        Ambiente acadêmico demonstrativo — projetos fictícios.
-      </p>
-
-      {/* Barra de pesquisa */}
+      <form onSubmit={filtrar}>
       <div className="projetos-pesquisa">
 
         <svg
@@ -262,9 +263,9 @@ function Projeto() {
           onChange={evento => setBusca(evento.target.value)}
         />
 
+      <button type="submit" className="pesquisa-confirmar">Pesquisar</button>
       </div>
 
-      {/* Área de filtros */}
       <div className="projetos-filtros">
 
         <span>Filtros:</span>
@@ -309,6 +310,7 @@ function Projeto() {
           <option value="Arquivado">Arquivados</option>
         </select>
 
+        <button type="submit" className="filtro-confirmar">Filtrar</button>
         <button
           type="button"
           className="projetos-limpar"
@@ -318,8 +320,9 @@ function Projeto() {
         </button>
 
       </div>
+      </form>
+      {aplicados && (<>
 
-      {/* Contagem e ordenação */}
       <div className="projetos-resultados">
 
         <p aria-live="polite">
@@ -346,7 +349,6 @@ function Projeto() {
 
       </div>
 
-      {/* Listagem dinâmica */}
       <div className="projetos-listagem">
 
         {projetosOrdenados.length > 0 ? (
@@ -390,7 +392,8 @@ function Projeto() {
 
       </div>
 
-      {/* Janela de consulta do projeto */}
+      </>)}
+
       <dialog
         ref={modalRef}
         className="projeto-modal"
@@ -471,7 +474,6 @@ function Projeto() {
 
             )}
 
-            {/* Área de participação popular */}
             <div className="projeto-participacao">
 
               <h3>Participação popular</h3>

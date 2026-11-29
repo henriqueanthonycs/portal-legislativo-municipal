@@ -6,11 +6,11 @@
   font-family: 'Montserrat', sans-serif;
   border-top: 3px solid var(--verde-lima);
 
-  display: flex; /* Organiza os textos lado a lado. */
-  justify-content: center; /* Centraliza o conteúdo. */
-  text-align: center; /* Centraliza o texto. */
-  align-items: center; /* Centraliza verticalmente. */
-  padding: 15px 50px; /* Define o espaçamento interno. */
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  padding: 15px 50px;
 }
 
 /* Estilizando os textos */
@@ -26,6 +26,7 @@
 
 /* Definindo o separador das informações */
 .footer-separador {
-  margin: 0 20px; /* Espaçamento entre as informações. */
-  color: var(--verde-lima); /* Cor do separador. */
+  margin: 0 20px;
+  color: var(--verde-lima);
 }
+@media(max-width:600px) { .footer { padding:12px 15px; } .footer p { font-size:11px; line-height:1.6; } .footer-separador { margin:0 6px; } }

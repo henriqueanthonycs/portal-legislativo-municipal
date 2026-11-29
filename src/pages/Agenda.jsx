@@ -47,7 +47,14 @@ function Agenda() {
       : hoje.getFullYear()
 
   // Estados responsáveis pelo calendário.
-  const [mes, setMes] = useState(hoje.getMonth())
+  const [mes, setMes] = useState(() => {
+    const termo = (parametros.get('busca') || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    const primeira = [...sessoes].sort((a,b) => a.data.localeCompare(b.data)).find(sessao => {
+      const texto = `${sessao.titulo} ${sessao.tipo} ${sessao.local} ${sessao.pautas.map(p => `${p.numero} ${p.titulo}`).join(' ')}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      return sessao.data.startsWith(String(anoInicial)) && texto.includes(termo)
+    })
+    return parametros.has('pesquisar') && primeira ? Number(primeira.data.slice(5,7)) - 1 : hoje.getMonth()
+  })
   const [ano, setAno] = useState(anoInicial)
 
   // Estado responsável pelo dia selecionado.
@@ -143,17 +150,7 @@ function Agenda() {
   return (
     <section className="agenda-pagina">
 
-      {/* Caminho de navegação */}
-      <div className="agenda-navegacao">
-
-        <Link to="/">Início</Link>
-        <span>/</span>
-        <span>Agenda Legislativa</span>
-
-      </div>
-
-      {/* Título principal */}
-      <div className="agenda-titulo">
+<div className="agenda-titulo">
 
         <h1>Agenda Legislativa</h1>
 
@@ -164,15 +161,8 @@ function Agenda() {
 
       </div>
 
-      {/* Aviso acadêmico */}
-      <p className="agenda-aviso">
-        Ambiente acadêmico demonstrativo — sessões fictícias.
-      </p>
-
-      {/* Organização do calendário e da programação */}
       <div className="agenda-layout">
 
-        {/* Coluna esquerda */}
         <aside className="agenda-coluna-calendario">
 
           <Calendario
@@ -194,7 +184,6 @@ function Agenda() {
 
         </aside>
 
-        {/* Coluna direita */}
         <section className="agenda-programacao">
 
           <div className="agenda-programacao-cabecalho">
@@ -212,7 +201,6 @@ function Agenda() {
 
             </h2>
 
-            {/* Contagem automática */}
             <p aria-live="polite">
 
               <strong>{sessoesOrdenadas.length}</strong>
@@ -233,7 +221,6 @@ function Agenda() {
 
           </div>
 
-          {/* Pesquisa recebida da página inicial */}
           {busca && (
 
             <div className="agenda-pesquisa-recebida">
@@ -248,7 +235,6 @@ function Agenda() {
 
           )}
 
-          {/* Listagem dinâmica das sessões */}
           <div className="agenda-listagem">
 
             {sessoesOrdenadas.length > 0 ? (

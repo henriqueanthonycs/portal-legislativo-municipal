@@ -55,7 +55,6 @@ function Calendario({
   return (
     <div className="agenda-calendario">
 
-      {/* Cabeçalho do calendário */}
       <div className="calendario-cabecalho">
 
         <button
@@ -80,10 +79,8 @@ function Calendario({
 
       </div>
 
-      {/* Organização dos dias em sete colunas */}
       <div className="calendario-grade">
 
-        {/* Dias da semana */}
         {diasSemana.map(dia => (
           <span
             key={dia}
@@ -93,7 +90,6 @@ function Calendario({
           </span>
         ))}
 
-        {/* Espaços anteriores ao primeiro dia */}
         {Array.from(
           { length: primeiroDia },
           (_, indice) => (
@@ -104,7 +100,6 @@ function Calendario({
           )
         )}
 
-        {/* Geração dinâmica dos dias */}
         {dias.map(dia => {
 
           const data = formatarData(dia)
@@ -155,7 +150,6 @@ function Calendario({
 
       </div>
 
-      {/* Legenda do calendário */}
       <div className="calendario-legenda">
 
         <span className="calendario-legenda-ponto" />
@@ -164,7 +158,6 @@ function Calendario({
 
       </div>
 
-      {/* Botão para remover a seleção */}
       <button
         type="button"
         className="calendario-mostrar-todas"

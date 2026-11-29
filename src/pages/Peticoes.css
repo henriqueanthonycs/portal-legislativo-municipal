@@ -8,19 +8,6 @@
 }
 
 /* Caminho de navegação */
-.peticoes-navegacao {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #526761;
-  margin-bottom: 15px;
-}
-
-.peticoes-navegacao a:hover {
-  color: var(--azul-formosa);
-}
-
 /* Cabeçalho da página */
 .peticoes-cabecalho {
   display: flex;
@@ -610,23 +597,23 @@
 }
 
 /* Manifestação favorável */
-.botao-favoravel {
+.peticao-modal .botao-favoravel {
   border: 1px solid var(--verde-folha);
   color: var(--verde-folha);
 }
 
-.botao-favoravel:hover {
+.peticao-modal .botao-favoravel:hover {
   background-color: var(--verde-folha);
   color: white;
 }
 
 /* Manifestação contrária */
-.botao-contrario {
+.peticao-modal .botao-contrario {
   border: 1px solid var(--vermelho-terracota);
   color: var(--vermelho-terracota);
 }
 
-.botao-contrario:hover {
+.peticao-modal .botao-contrario:hover {
   background-color: var(--vermelho-terracota);
   color: white;
 }
@@ -841,3 +828,12 @@
   }
 
 }
+/* Mantém o título e a pesquisa no padrão das leis. */
+.peticoes-cabecalho { display:grid; grid-template-columns:1fr; justify-items:center; margin:18px 0 24px; gap:12px; }
+.peticoes-titulo { text-align:center; }
+.peticoes-titulo h1 { text-transform:uppercase; font-size:clamp(25px,4vw,44px); margin-bottom:3px; }
+.peticoes-pesquisa { max-width:850px; margin:auto; padding:6px 8px 6px 16px; }
+.peticoes-filtros { justify-content:center; }
+.peticoes-filtros .filtro-confirmar, .peticoes-pesquisa .pesquisa-confirmar { background:var(--azul-petroleo); color:white; border:0; border-radius:9px; padding:11px 16px; font:600 12px Montserrat,sans-serif; cursor:pointer; }
+.peticoes-filtros .filtro-confirmar:hover, .peticoes-pesquisa .pesquisa-confirmar:hover { background:var(--verde-folha); text-decoration:none; }
+@media(max-width:600px) { .peticoes-pesquisa { gap:6px; } .peticoes-pesquisa .pesquisa-confirmar { padding:10px; } }

@@ -10,10 +10,10 @@
 
 /* Título principal */
 .inicio h1 {
-  font-size: 64px; /* Aumenta o destaque do título. */
+  font-size: 64px;
   font-weight: 700;
-  letter-spacing: -2.5px; /* Aproxima as letras. */
-  line-height: 1.15; /* Controla a altura da linha. */
+  letter-spacing: -2.5px;
+  line-height: 1.15;
   color: var(--azul-petroleo);
   margin-bottom: 8px;
 }
@@ -44,8 +44,6 @@
   background-color: white;
   border: 1px solid #D1DCD9;
   border-radius: 16px;
-
-  /* Sombra suave abaixo da barra. */
   box-shadow: 0 6px 20px rgba(0, 81, 107, 0.08);
 
   transition: border-color 0.3s ease,
@@ -146,8 +144,6 @@
   color: var(--verde-profundo);
   background-color: #E8EEEA;
   border: 1px solid #D6E0DA;
-
-  /* Cria o formato arredondado de cápsula. */
   border-radius: 50px;
 
   cursor: pointer;
@@ -204,3 +200,4 @@
     gap: 8px;
   }
 }
+.inicio .inicio-aviso { font-size:13px; margin-top:16px; color:var(--azul-petroleo); }

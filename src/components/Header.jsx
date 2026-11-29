@@ -1,13 +1,24 @@
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import logo from '../assets/logo-portal.png'
 import loginGov from '../assets/login-gov.png'
 import './Header.css'
 
 function Header() {
-  return (
-    <header className="header">
+  const [compacto, setCompacto] = useState(false)
 
-      {/* Botão de login do portal */}
+  // Diminui o cabeçalho quando a página é rolada.
+  useEffect(() => {
+    function acompanharScroll() { setCompacto(window.scrollY > 70) }
+    acompanharScroll()
+    window.addEventListener('scroll', acompanharScroll, { passive: true })
+    return () => window.removeEventListener('scroll', acompanharScroll)
+  }, [])
+
+  return (
+    <div className="header-espaco">
+    <header className={`header ${compacto ? 'header-compacto' : ''}`}>
+
       <div className="header-login">
         <NavLink to="/login">
           <img
@@ -37,6 +48,7 @@ function Header() {
       </nav>
 
     </header>
+    </div>
   )
 }
 

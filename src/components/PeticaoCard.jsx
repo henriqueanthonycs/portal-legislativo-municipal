@@ -18,7 +18,6 @@ function PeticaoCard({
   return (
     <article className="peticao-card">
 
-      {/* Cabeçalho da petição */}
       <div className="peticao-cabecalho">
 
         <span className="peticao-assunto">
@@ -33,7 +32,6 @@ function PeticaoCard({
 
       </div>
 
-      {/* Título da petição */}
       <button
         type="button"
         className="peticao-titulo-link"
@@ -42,12 +40,10 @@ function PeticaoCard({
         <h2>{peticao.titulo}</h2>
       </button>
 
-      {/* Descrição da proposta */}
       <p className="peticao-descricao">
         {peticao.descricao}
       </p>
 
-      {/* Informações da publicação */}
       <div className="peticao-informacoes">
 
         <span>
@@ -60,12 +56,10 @@ function PeticaoCard({
 
       </div>
 
-      {/* Área de participação */}
       <div className="peticao-rodape">
 
         <div className="peticao-interacoes">
 
-          {/* Botão favorável */}
           <button
             type="button"
             className="peticao-interacao favoravel"
@@ -94,7 +88,6 @@ function PeticaoCard({
 
           </button>
 
-          {/* Botão contrário */}
           <button
             type="button"
             className="peticao-interacao contrario"
@@ -125,7 +118,6 @@ function PeticaoCard({
 
           </button>
 
-          {/* Botão de comentários */}
           <button
             type="button"
             className="peticao-interacao comentario"
@@ -154,7 +146,6 @@ function PeticaoCard({
 
         </div>
 
-        {/* Consulta completa da petição */}
         <button
           type="button"
           className="peticao-consultar"

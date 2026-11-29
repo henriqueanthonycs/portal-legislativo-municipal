@@ -8,19 +8,6 @@
 }
 
 /* Caminho de navegação */
-.agenda-navegacao {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: #526761;
-  margin-bottom: 15px;
-}
-
-.agenda-navegacao a:hover {
-  color: var(--azul-formosa);
-}
-
 /* Título principal */
 .agenda-titulo h1 {
   font-size: 38px;
@@ -605,4 +592,38 @@
     font-size: 15px;
   }
 
+}
+/* Calendário e sessões mais compactos. */
+.agenda-pagina { max-width:1080px; padding-top:20px; }
+.agenda-layout { grid-template-columns:280px minmax(0,1fr); gap:20px; }
+.agenda-calendario { padding:14px; }
+.calendario-cabecalho { margin-bottom:10px; }
+.calendario-grade { gap:3px; }
+.sessao-card { padding:14px; }
+.sessao-pautas { margin-top:10px; padding-top:10px; }
+@media(max-width:700px) { .agenda-layout { grid-template-columns:1fr; } .agenda-coluna-calendario { width:100%; max-width:350px; margin:auto; } }
+
+/* Mesmo padrão de título das leis. */
+.agenda-titulo { text-align:center; margin:18px 0 24px; }
+.agenda-titulo h1 { text-transform:uppercase; font-size:clamp(25px,4vw,44px); margin-bottom:3px; }
+.agenda-titulo p { margin-bottom:0; }
+
+/* Mantém o calendário compacto e deixa as sessões crescerem normalmente. */
+.agenda-pagina { padding: 12px 24px 14px; }
+.agenda-titulo { margin: 5px 0 12px; }
+.agenda-titulo h1 { font-size: clamp(25px, 3.5vw, 38px); }
+.agenda-layout { grid-template-columns: 250px minmax(0, 1fr); padding-top: 10px; gap: 18px; }
+.agenda-calendario { padding: 10px; }
+.calendario-cabecalho { margin-bottom: 6px; }
+.calendario-semana { padding-bottom: 4px; }
+.calendario-vazio { min-height: 0; }
+.calendario-legenda { margin: 8px 0; }
+.calendario-mostrar-todas { padding: 7px; }
+.agenda-hoje { margin-top: 4px; padding: 5px; }
+.agenda-programacao-cabecalho { margin-bottom: 10px; }
+.agenda-vazio { padding: 20px 15px; }
+@media (max-width: 700px) {
+  .agenda-pagina { padding: 14px 15px; }
+  .agenda-layout { grid-template-columns: 1fr; gap: 18px; }
+  .agenda-coluna-calendario { max-width: 320px; }
 }

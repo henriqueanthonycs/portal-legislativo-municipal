@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Inicio from './pages/Inicio'
@@ -11,15 +12,13 @@ import Login from './pages/Login'
 import Administracao from './pages/Administracao'
 import './App.css'
 
-function App() {
+function Paginas() {
+  const location = useLocation()
+  // Volta ao topo quando muda de página.
+  useEffect(() => { window.scrollTo(0, 0) }, [location.pathname])
   return (
-    <BrowserRouter>
+    <Routes key={location.pathname}>
 
-      <Header />
-
-      {/* Área responsável pela exibição das páginas */}
-      <main>
-        <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/leis" element={<Leis />} />
           <Route path="/projetos" element={<Projeto />} />
@@ -28,7 +27,18 @@ function App() {
           <Route path="/peticoes" element={<Peticoes />} />
           <Route path="/login" element={<Login />} />
           <Route path="/administracao" element={<Administracao />} />
-        </Routes>
+            </Routes>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+
+      <Header />
+
+      <main>
+        <Paginas />
       </main>
 
       <Footer />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 
 import LeiCard from '../components/LeiCard'
 import leisIniciais from '../data/leis.js'
@@ -19,7 +19,7 @@ function normalizarTexto(texto) {
 function Leis() {
 
   // Recebe parâmetros enviados pela página inicial.
-  const [parametros] = useSearchParams()
+  const [parametros, setParametros] = useSearchParams()
 
   // Recupera as leis armazenadas no navegador.
   const [leis] = useLocalStorage(
@@ -40,6 +40,16 @@ function Leis() {
   const [situacao, setSituacao] = useState('')
   const [ordenacao, setOrdenacao] = useState('recentes')
 
+  // Guarda os filtros somente quando a pesquisa é confirmada.
+  const [aplicados, setAplicados] = useState(() => parametros.has('busca') || parametros.has('ano') || parametros.has('pesquisar')
+    ? { busca: parametros.get('busca') || '', ano: parametros.get('ano') || '', assunto: '', situacao: '' }
+    : null)
+
+  function filtrar(evento) {
+    evento.preventDefault()
+    setAplicados({ busca, ano, assunto, situacao })
+  }
+
   // Armazena a lei selecionada para consulta.
   const [leiSelecionada, setLeiSelecionada] = useState(null)
 
@@ -55,6 +65,7 @@ function Leis() {
 
   // Filtra as leis de acordo com os campos selecionados.
   const leisFiltradas = leis.filter(lei => {
+    if (!aplicados) return false
 
     const textoLei = normalizarTexto(
       `${lei.numero}/${lei.ano} ${lei.titulo}
@@ -62,17 +73,17 @@ function Leis() {
     )
 
     const correspondeBusca = textoLei.includes(
-      normalizarTexto(busca)
+      normalizarTexto(aplicados.busca)
     )
 
     const correspondeAno =
-      ano === '' || String(lei.ano) === ano
+      aplicados.ano === '' || String(lei.ano) === aplicados.ano
 
     const correspondeAssunto =
-      assunto === '' || lei.assunto === assunto
+      aplicados.assunto === '' || lei.assunto === aplicados.assunto
 
     const correspondeSituacao =
-      situacao === '' || lei.situacao === situacao
+      aplicados.situacao === '' || lei.situacao === aplicados.situacao
 
     return (
       correspondeBusca &&
@@ -99,6 +110,8 @@ function Leis() {
     setAssunto('')
     setSituacao('')
     setOrdenacao('recentes')
+    setAplicados(null)
+    setParametros({}, { replace: true })
   }
 
   // Abre os detalhes da lei selecionada.
@@ -109,15 +122,7 @@ function Leis() {
   return (
     <section className="leis-pagina">
 
-      {/* Caminho de navegação */}
-      <div className="leis-navegacao">
-        <Link to="/">Início</Link>
-        <span>/</span>
-        <span>Leis Municipais</span>
-      </div>
-
-      {/* Título e descrição */}
-      <div className="leis-titulo">
+<div className="leis-titulo">
         <h1>Leis Municipais</h1>
 
         <p>
@@ -125,12 +130,7 @@ function Leis() {
         </p>
       </div>
 
-      {/* Aviso sobre os dados utilizados */}
-      <p className="leis-aviso">
-        Ambiente acadêmico demonstrativo — legislação fictícia.
-      </p>
-
-      {/* Barra de pesquisa */}
+      <form onSubmit={filtrar}>
       <div className="leis-pesquisa">
 
         <svg
@@ -155,9 +155,9 @@ function Leis() {
           onChange={evento => setBusca(evento.target.value)}
         />
 
+      <button type="submit" className="pesquisa-confirmar">Pesquisar</button>
       </div>
 
-      {/* Filtros */}
       <div className="leis-filtros">
 
         <span>Filtros:</span>
@@ -200,6 +200,7 @@ function Leis() {
           <option value="Revogada">Revogadas</option>
         </select>
 
+        <button type="submit" className="filtro-confirmar">Filtrar</button>
         <button
           type="button"
           className="leis-limpar"
@@ -209,8 +210,9 @@ function Leis() {
         </button>
 
       </div>
+      </form>
+      {aplicados && (<>
 
-      {/* Contagem automática e ordenação */}
       <div className="leis-resultados">
 
         <p aria-live="polite">
@@ -236,7 +238,6 @@ function Leis() {
 
       </div>
 
-      {/* Listagem dinâmica das leis */}
       <div className="leis-listagem">
 
         {leisOrdenadas.length > 0 ? (
@@ -270,7 +271,8 @@ function Leis() {
 
       </div>
 
-      {/* Janela de consulta dos detalhes */}
+      </>)}
+
       {leiSelecionada && (
 
         <div

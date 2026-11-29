@@ -10,7 +10,6 @@ function RepresentanteCard({ representante }) {
   return (
     <article className="representante-card">
 
-      {/* Fotografia do representante */}
       <div className="representante-foto">
 
         {representante.foto && !erroFoto ? (
@@ -44,20 +43,16 @@ function RepresentanteCard({ representante }) {
 
       </div>
 
-      {/* Cargo do representante */}
       <span className="representante-cargo">
         {representante.cargo}
       </span>
 
-      {/* Nome do representante */}
       <h3>{representante.nome}</h3>
 
-      {/* Partido político */}
       <p className="representante-partido">
         {representante.partido}
       </p>
 
-      {/* Período do mandato */}
       <div className="representante-mandato">
         Mandato: {representante.inicioMandato} – {representante.fimMandato}
       </div>

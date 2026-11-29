@@ -24,7 +24,6 @@ function ProjetoCard({
   return (
     <article className="projeto-card">
 
-      {/* Número e situação do projeto */}
       <div className="projeto-card-cabecalho">
 
         <span className="projeto-numero">
@@ -39,12 +38,10 @@ function ProjetoCard({
 
       </div>
 
-      {/* Título e descrição */}
       <h2>{projeto.titulo}</h2>
 
       <p>{projeto.ementa}</p>
 
-      {/* Informações complementares */}
       <div className="projeto-informacoes">
         <span>Autoria: {projeto.autor}</span>
         <span>•</span>
@@ -53,7 +50,6 @@ function ProjetoCard({
         <span>{dataFormatada}</span>
       </div>
 
-      {/* Rodapé do card */}
       <div className="projeto-card-rodape">
 
         <div className="projeto-avaliacoes">

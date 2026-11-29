@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
 
 import RepresentanteCard from '../components/RepresentanteCard'
 import representantesIniciais from '../data/representantes.js'
@@ -61,33 +60,22 @@ function Representantes() {
   return (
     <section className="representantes-pagina">
 
-      {/* Caminho de navegação */}
-      <div className="representantes-navegacao">
+<div className="representantes-layout">
+      <div>
 
-        <Link to="/">Início</Link>
-        <span>/</span>
-        <span>Representantes Municipais</span>
-
-      </div>
-
-      {/* Título principal */}
       <div className="representantes-titulo">
 
         <h1>Representantes Municipais</h1>
 
         <p>
-          Conheça os representantes dos poderes Executivo
-          e Legislativo de Formosa.
+          Conheça os representantes do poder executivo e legislativo de Formosa.
         </p>
 
       </div>
 
-      {/* Aviso sobre os dados utilizados */}
-      <p className="representantes-aviso">
-        Ambiente acadêmico demonstrativo — dados provisórios.
-      </p>
+      </div>
+      <div className="representantes-conteudo">
 
-      {/* Poder Executivo */}
       <section className="representantes-secao">
 
         <div className="representantes-secao-titulo">
@@ -98,7 +86,6 @@ function Representantes() {
 
         </div>
 
-        {/* Listagem do prefeito e vice-prefeito */}
         <div className="representantes-executivo">
 
           {executivo.map(representante => (
@@ -118,10 +105,8 @@ function Representantes() {
 
       </section>
 
-      {/* Separação entre os poderes */}
       <hr className="representantes-divisor" />
 
-      {/* Poder Legislativo */}
       <section className="representantes-secao">
 
         <div className="representantes-legislativo-cabecalho">
@@ -134,16 +119,7 @@ function Representantes() {
 
           </div>
 
-          {/* Contagem automática dos vereadores */}
-          <div className="representantes-contagem">
 
-            <strong>{legislativo.length}</strong>
-
-            {legislativo.length === 1
-              ? ' vereador cadastrado'
-              : ' vereadores cadastrados'}
-
-          </div>
 
         </div>
 
@@ -152,7 +128,6 @@ function Representantes() {
           /* Estrutura do carrossel */
           <div className="representantes-carrossel">
 
-            {/* Seta para a esquerda */}
             <button
               type="button"
               className="carrossel-seta"
@@ -176,7 +151,6 @@ function Representantes() {
 
             </button>
 
-            {/* Listagem horizontal dos vereadores */}
             <div
               className="representantes-legislativo"
               ref={carrosselRef}
@@ -195,7 +169,6 @@ function Representantes() {
 
             </div>
 
-            {/* Seta para a direita */}
             <button
               type="button"
               className="carrossel-seta"
@@ -229,16 +202,20 @@ function Representantes() {
 
         )}
 
-        {/* Orientação para o usuário */}
-        {legislativo.length > 0 && (
-          <p className="carrossel-orientacao">
-            Utilize as setas ou deslize lateralmente para
-            conhecer os demais vereadores.
-          </p>
-        )}
+          <div className="representantes-contagem">
+
+            <strong>{legislativo.length}</strong>
+
+            {legislativo.length === 1
+              ? ' vereador cadastrado'
+              : ' vereadores cadastrados'}
+
+          </div>
 
       </section>
 
+      </div>
+      </div>
     </section>
   )
 }
