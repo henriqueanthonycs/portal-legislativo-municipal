@@ -1,16 +1,49 @@
-# React + Vite
+# Portal Legislativo Municipal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+O Portal Legislativo Municipal é um projeto desenvolvido para facilitar o acesso às informações legislativas do município de Formosa-GO. A ideia do projeto é reunir em um único lugar informações sobre leis municipais, projetos de lei, representantes políticos, sessões legislativas e petições populares.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Pesquisa de informações no portal;
+- Consulta e filtragem de leis municipais;
+- Consulta e avaliação de projetos de lei;
+- Visualização dos representantes municipais;
+- Calendário de sessões e pautas legislativas;
+- Consulta de petições populares;
+- Armazenamento local de dados.
 
-## React Compiler
+## Tecnologias utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- JavaScript
+- React
+- React Router
+- HTML e CSS
+- Vite
+- LocalStorage
 
-## Expanding the ESLint configuration
+## Como executar o projeto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+É necessário ter o Node.js instalado no computador.
+
+Primeiro, instale as dependências:
+
+```bash
+npm install
+```
+
+Depois, execute o projeto:
+
+```bash
+npm run dev
+```
+
+Acesse o endereço apresentado no terminal.
+
+## Sobre o projeto
+
+O projeto foi desenvolvido exclusivamente no front-end, sem utilização de backend ou banco de dados. 
+Os dados são demonstrativos e algumas informações são armazenadas no LocalStorage do navegador.
+
+## Autor
+
+Henrique Anthony Carneiro Silva
