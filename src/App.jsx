@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -14,26 +14,29 @@ import './App.css'
 
 function Paginas() {
   const location = useLocation()
+
   // Volta ao topo quando muda de página.
-  useEffect(() => { window.scrollTo(0, 0) }, [location.pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.pathname])
+
   return (
     <Routes key={location.pathname}>
-
-          <Route path="/" element={<Inicio />} />
-          <Route path="/leis" element={<Leis />} />
-          <Route path="/projetos" element={<Projeto />} />
-          <Route path="/representantes" element={<Representantes />} />
-          <Route path="/agenda" element={<Agenda />} />
-          <Route path="/peticoes" element={<Peticoes />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/administracao" element={<Administracao />} />
-            </Routes>
+      <Route path="/" element={<Inicio />} />
+      <Route path="/leis" element={<Leis />} />
+      <Route path="/projetos" element={<Projeto />} />
+      <Route path="/representantes" element={<Representantes />} />
+      <Route path="/agenda" element={<Agenda />} />
+      <Route path="/peticoes" element={<Peticoes />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/administracao" element={<Administracao />} />
+    </Routes>
   )
 }
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
 
       <Header />
 
@@ -43,7 +46,7 @@ function App() {
 
       <Footer />
 
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 
